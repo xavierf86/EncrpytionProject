@@ -6,8 +6,9 @@ class Main {
   void printt(Object o){ System.out.print(o);}
 
   void init(){
+    // level 1
 
-    char[] sub = new char[47];
+    char[] sub = new char[94];
     // number row 
     sub[0] = '`';
     sub[1] = '1';
@@ -63,8 +64,64 @@ class Main {
     sub[45] = '.';
     sub[46] = '/';
 
+       // Shift Characters
+    // number row
+    sub[47] = '~';
+    sub[48] = '!';
+    sub[49] = '@';
+    sub[50] = '#';
+    sub[51] = '$';
+    sub[52] = '%';
+    sub[53] = '^';
+    sub[54] = '&';
+    sub[55] = '*';
+    sub[56] = '(';
+    sub[57] = ')';
+    sub[58] = '_';
+    sub[59] = '+';
+
+    // first row
+    sub[60] = 'Q';
+    sub[61] = 'W';
+    sub[62] = 'E';
+    sub[63] = 'R';
+    sub[64] = 'T';
+    sub[65] = 'Y';
+    sub[66] = 'U';
+    sub[67] = 'I';
+    sub[68] = 'O';
+    sub[69] = 'P';
+    sub[70] = '{';
+    sub[71] = '}';
+    sub[72] = '|';
+
+    // second row
+    sub[73] = 'A';
+    sub[74] = 'S';
+    sub[75] = 'D';
+    sub[76] = 'F';
+    sub[77] = 'G';
+    sub[78] = 'H';
+    sub[79] = 'J';
+    sub[80] = 'K';
+    sub[81] = 'L';
+    sub[82] = ':';
+    sub[83] = '\'';
+
+    // third row
+    sub[84] = 'Z';
+    sub[85] = 'X';
+    sub[86] = 'C';
+    sub[87] = 'V';
+    sub[88] = 'B';
+    sub[89] = 'N';
+    sub[90] = 'M';
+    sub[91] = '<';
+    sub[92] = '>';
+    sub[93] = '?';
+
     // shift by 2 in keyboard layout
-    char[] sub2 = new char[47];
+    char[] sub2 = new char[94];
     // number row 
     sub2[0] = '2';
     sub2[1] = '3';
@@ -119,6 +176,63 @@ class Main {
     sub2[44] = '/';
     sub2[45] = 'z';
     sub2[46] = 'x';
+
+     //Shift Characters
+    // number row
+    sub2[47] = '@';
+    sub2[48] = '#';
+    sub2[49] = '$';
+    sub2[50] = '%';
+    sub2[51] = '^';
+    sub2[52] = '&';
+    sub2[53] = '*';
+    sub2[54] = '(';
+    sub2[55] = ')';
+    sub2[56] = '_';
+    sub2[57] = '+';
+    sub2[58] = '~';
+    sub2[59] = '!';
+
+    // first row
+    sub2[60] = 'E';
+    sub2[61] = 'R';
+    sub2[62] = 'T';
+    sub2[63] = 'Y';
+    sub2[64] = 'U';
+    sub2[65] = 'I';
+    sub2[66] = 'O';
+    sub2[67] = 'P';
+    sub2[68] = '{';
+    sub2[69] = '}';
+    sub2[70] = '|';
+    sub2[71] = 'Q';
+    sub2[72] = 'W';
+
+    // second row
+    sub2[73] = 'D';
+    sub2[74] = 'F';
+    sub2[75] = 'G';
+    sub2[76] = 'H';
+    sub2[77] = 'J';
+    sub2[78] = 'K';
+    sub2[79] = 'L';
+    sub2[80] = ':';
+    sub2[81] = '"';
+    sub2[82] = 'A';
+    sub2[83] = 'S';
+
+    // third row
+    sub2[84] = 'C';
+    sub2[85] = 'V';
+    sub2[86] = 'B';
+    sub2[87] = 'N';
+    sub2[88] = 'M';
+    sub2[89] = '<';
+    sub2[90] = '>';
+    sub2[91] = '?';
+    sub2[92] = 'Z';
+    sub2[93] = 'X';
+
 
 
     
