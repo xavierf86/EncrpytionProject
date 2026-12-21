@@ -6,6 +6,7 @@ class Main {
   void printt(Object o){ System.out.print(o);}
 
   void init(){
+
     // level 1
 
     char[] sub = new char[94];
@@ -235,12 +236,17 @@ class Main {
 
 
 
-    
+    //encode level 2
     String file = Input.readFile("Original.txt");
     String encodedMsg = subEncryption(file,sub,sub2);
-    Input.writeFile("Encode.txt",encodedMsg);
+    String level2 = level2Encode(encodedMsg);
+    Input.writeFile("Encode.txt",level2);
 
-    String decodedMsg = subEncryption(encodedMsg, sub2, sub);
+    // decode level 2
+    String encryptFile = Input.readFile("Encode.txt");
+    String decodedlvl2 = level2Decode(encryptFile);
+
+    String decodedMsg = subEncryption(decodedlvl2, sub2, sub);
     Input.writeFile("Decode.txt", decodedMsg);
     
     
@@ -262,6 +268,64 @@ class Main {
     }
     return bld;
   }
+
+  // level 2
+  int charToASCII(char ch){
+    int ascii = (int)ch;
+    return ascii;
+
+  }
+
+  String asciiToBinary(int ascii){
+    String build = "";
+
+    for(int x=0; x<8; x++){
+      int remainder = ascii % 2; // puts in 0 or 1 for first number in every 8 digit binary
+      build = remainder + build;
+      ascii = ascii / 2; 
+    }
+    return build;
+  }
+
+  String level2Encode(String txt){
+    String build = "";
+    for(int x = 0; x <= txt.length()-1; x++){
+        char ch = txt.charAt(x);
+        int ascii = charToASCII(ch);
+        String binary = asciiToBinary(ascii);
+        build += binary;
+        }
+    return build;
+    }
+
+  // level 2 decode
+
+  int binaryToASCII(String binary){
+    int ascii = 0;
+
+    for(int x = 0; x < binary.length(); x++){
+      ascii = ascii * 2;
+
+      if(binary.charAt(x) == '1')
+        ascii += 1;
+        
+        }
+    return ascii;
+    }
+
+  String level2Decode(String txt){
+    String build = "";
+    for(int x=0; x < txt.length(); x+=8){
+      String binary = txt.substring(x, x+8);
+      int ascii = binaryToASCII(binary);
+      char ch = (char)ascii;
+      build += ch;
+    }
+    return build;
+    
+  }
+
+// level 2 end
   
   int indexOf(char ch, char[] arry){
     for(int x=0; x<=arry.length-1; x++){
