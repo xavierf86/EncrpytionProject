@@ -107,7 +107,7 @@ class Main {
     sub[80] = 'K';
     sub[81] = 'L';
     sub[82] = ':';
-    sub[83] = '\'';
+    sub[83] = '"';
 
     // third row
     sub[84] = 'Z';
@@ -235,18 +235,14 @@ class Main {
     sub2[93] = 'X';
 
 
-
-    //encode level 2
+    // encryption
     String file = Input.readFile("Original.txt");
-    String encodedMsg = subEncryption(file,sub,sub2);
-    String level2 = level2Encode(encodedMsg);
-    Input.writeFile("Encode.txt",level2);
+    String encodedMsg = encrypt(file,sub,sub2);
+    Input.writeFile("Encode.txt",encodedMsg);
 
-    // decode level 2
+    // decrypt
     String encryptFile = Input.readFile("Encode.txt");
-    String decodedlvl2 = level2Decode(encryptFile);
-
-    String decodedMsg = subEncryption(decodedlvl2, sub2, sub);
+    String decodedMsg = decrypt(encryptFile, sub, sub2);
     Input.writeFile("Decode.txt", decodedMsg);
     
     
@@ -277,14 +273,13 @@ class Main {
   }
 
   String asciiToBinary(int ascii){
-    String build = "";
+    String binary = Integer.toBinaryString(ascii);
 
-    for(int x=0; x<8; x++){
-      int remainder = ascii % 2; // puts in 0 or 1 for first number in every 8 digit binary
-      build = remainder + build;
-      ascii = ascii / 2; 
+    while(binary.length() < 8){
+        binary = "0" + binary;
     }
-    return build;
+    return binary;
+
   }
 
   String level2Encode(String txt){
@@ -293,10 +288,15 @@ class Main {
         char ch = txt.charAt(x);
         int ascii = charToASCII(ch);
         String binary = asciiToBinary(ascii);
-        build += binary;
+
+        if(x > 0){
+          build += " ";
+
         }
-    return build;
+        build += binary;
     }
+    return build;
+  }
 
   // level 2 decode
 
@@ -315,7 +315,8 @@ class Main {
 
   String level2Decode(String txt){
     String build = "";
-    for(int x=0; x < txt.length(); x+=8){
+
+    for(int x=0; x < txt.length(); x+=9){
       String binary = txt.substring(x, x+8);
       int ascii = binaryToASCII(binary);
       char ch = (char)ascii;
@@ -326,6 +327,45 @@ class Main {
   }
 
 // level 2 end
+
+// level 3
+String binaryInvert(String txt){
+  String build = "";
+
+  for(int x=0; x < txt.length(); x++){
+    char bit = txt.charAt(x);
+
+    if(bit == '0'){
+      build += 1;
+    }
+    else if(bit == '1'){
+      build += '0';
+    }
+    else{
+      build += bit;
+    }
+  
+  }
+  return build;
+}
+
+String encrypt(String txt, char[] sub, char[] sub2){
+  String lvl1 = subEncryption(txt,sub, sub2);
+  String lvl2 = level2Encode(lvl1);
+  String lvl3 = binaryInvert(lvl2);
+
+  return lvl3;
+}
+
+String decrypt(String txt, char[] sub, char[] sub2){
+  String decodedlvl2 = binaryInvert(txt);
+  String decodedlvl1 = level2Decode(decodedlvl2);
+  String decodedMsg = subEncryption(decodedlvl1, sub2, sub);
+
+  return decodedMsg;
+}
+
+// level 3 end
   
   int indexOf(char ch, char[] arry){
     for(int x=0; x<=arry.length-1; x++){
